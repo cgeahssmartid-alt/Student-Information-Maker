@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Info Maker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="logo">
+        <img src="logo.png" alt="School Logo">
+    </div>
+
+    <div class="container">
+        <h1>Student Information Form</h1>
+
+        <form id="studentForm" class="portrait-form">
+           <label>
+    <span>Student Name</span>
+   <label>
+    <span>Student Name</span>
+    <input name="name" placeholder="e.g., Juan Dela Cruz" required />
+    </label>
+    <label>
+    <span>LRN</span>
+    <input name="lrn" placeholder="13**********" pattern="^\d{12}$" required />
+            </label>
+            <label>
+                <span>Grade</span>
+                <input name="grade" placeholder="e.g., 10" required />
+            </label>
+
+            <label>
+                <span>Section</span>
+                <input name="section" placeholder="e.g., Rizal" required />
+            </label>
+
+            <label>
+                <span>Sex</span>
+                <select name="sex" required>
+                    <option value="">Select Sex</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </label>
+
+            <label>
+                <span>Address</span>
+                <input name="address" placeholder="House #, Street, Barangay, City" required />
+            </label>
+
+            <label>
+                <span>Status</span>
+                <select name="status" required>
+                    <option value="">Select Status</option>
+                    <option value="Regular">Regular</option>
+                    <option value="Irregular">Irregular</option>
+                </select>
+            </label>
+
+            <label>
+                <span>Adviser</span>
+                <input name="adviser" placeholder="Teacher's Name" required />
+            </label>
+
+            <label>
+                <span>Guardian</span>
+                <input name="guardian" placeholder="Guardian's Name" required />
+            </label>
+
+            <label>
+                <span>Parent Contact</span>
+                <input name="contact" placeholder="09XXXXXXXXX" pattern="^0[0-9]{10}$" required />
+            </label>
+
+            <!-- Photo upload field -->
+            <label>
+                <span>Student Photo</span>
+                <input type="file" name="photo" id="photo" accept="image/*" required />
+            </label>
+
+            <!-- Photo Preview Area -->
+            <div id="photo-preview" class="photo-preview">
+                <span class="no-photo">No photo selected</span>
+            </div>
+            <p id="photo-status" class="photo-status"></p>
+
+            <!-- Action buttons -->
+            <div class="actions">
+                <button type="submit">Create Sheet</button>
+                <button type="reset" class="secondary">Clear</button>
+            </div>
+
+            <p class="hint"></p>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

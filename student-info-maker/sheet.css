@@ -1,0 +1,162 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Background */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url('bg.jpg') center/cover no-repeat fixed;
+  position: relative;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  z-index: 0;
+}
+
+/* Container */
+.sheet-container {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  padding: 20px;
+  border-radius: 15px;
+  width: min(420px, 95%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Barcode */
+.barcode-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+/* Student Info */
+.sheet-box {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  margin-bottom: 15px;
+}
+
+/* Photo */
+.photo-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+.photo-box img,
+.no-photo {
+  width: 120px;
+  height: 150px;
+  border-radius: 8px;
+  border: 2px solid #ccc;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  background: #f9f9f9;
+  object-fit: cover;
+}
+.no-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: italic;
+  color: #555;
+}
+
+/* Info Rows */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.row span {
+  font-weight: bold;
+  color: #fff;
+}
+.row strong {
+  color: #000;
+  background: #fff;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+/* Two-column layout */
+.two-cols {
+  display: flex;
+  gap: 10px;
+}
+.two-cols > div {
+  flex: 1;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  gap: 10px;
+}
+button,
+a.secondary {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+button {
+  background: #4CAF50;
+  color: #fff;
+}
+button:hover {
+  background: #45a049;
+}
+a.secondary {
+  background: gray;
+  color: white;
+}
+a.secondary:hover {
+  background: #666;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Print optimization */
+@media print {
+  body {
+    background: none;
+  }
+  .background,
+  .actions {
+    display: none;
+  }
+  .sheet-container {
+    box-shadow: none;
+    background: white;
+  }
+}

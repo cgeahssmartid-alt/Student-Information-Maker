@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Sheet</title>
+    <link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+
+    <!-- Background overlay -->
+    <div class="background"></div>
+
+    <!-- Container -->
+    <div class="sheet-container">
+
+        <!-- Barcode -->
+        <div class="barcode-box">
+            <svg id="barcode"></svg>
+        </div>
+
+        <!-- Student Info -->
+        <section id="sheet" class="sheet-box"></section>
+
+        <!-- Actions -->
+        <div class="actions print-actions">
+            <button onclick="window.print()">🖨 Print Sheet</button>
+            <a href="index.html" class="secondary">⬅ New Entry</a>
+        </div>
+
+    </div>
+
+    <!-- JsBarcode via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+    <script>
+        const data = JSON.parse(localStorage.getItem("studentData"));
+        const box = document.getElementById("sheet");
+
+        if (!data) {
+            box.innerHTML = "<p class='no-data'>⚠ No data found. Please go back and submit the form.</p>";
+        } else {
+            // Build info card
+            box.innerHTML = `
+                <div class="photo-box">
+                    ${data.photo 
+                        ? `<img src="${data.photo}" alt="Student Photo">` 
+                        : `<div class="no-photo">No Photo</div>`}
+                </div>
+
+                <div class="rows">
+                    <div class="row"><span>Name</span><strong>${data.name}</strong></div>
+                    <div class="row two-cols">
+                         <div><span>LRN</span><strong>${data.lrn}</strong></div>
+                        <div><span>Grade</span><strong>${data.grade}</strong></div>
+                        <div><span>Section</span><strong>${data.section}</strong></div>
+                    </div>
+                    <div class="row two-cols">
+                        <div><span>Sex</span><strong>${data.sex}</strong></div>
+                        <div><span>Status</span><strong>${data.status}</strong></div>
+                    </div>
+                    <div class="row"><span>Address</span><strong>${data.address}</strong></div>
+                    <div class="row two-cols">
+                        <div><span>Adviser</span><strong>${data.adviser}</strong></div>
+                        <div><span>Guardian</span><strong>${data.guardian}</strong></div>
+                    </div>
+                    <div class="row"><span>Parent Contact</span><strong>${data.contact}</strong></div>
+                </div>
+            `;
+
+            // Barcode
+            const idValue = `${new Date().getFullYear()}-${(data.grade || "").trim()}-${(data.section || "").trim()}-${(data.name || "").trim()}`.replace(/\s+/g, "_");
+            JsBarcode("#barcode", idValue, {
+                format: "CODE128",
+                displayValue: true,
+                fontSize: 16,
+                margin: 0,
+                height: 60
+            });
+        }
+    </script>
+</body>
+</html>
